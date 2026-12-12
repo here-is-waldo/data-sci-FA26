@@ -26,7 +26,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|------------------|-----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -230,7 +230,7 @@ One last wrangling step: We need to join the two datasets so we can compare popu
 ## TODO: Join df_q4 and df_pop by the appropriate column
 
 df_data <-
-  full_join(df_q4, df_pop) 
+  full_join(df_q4, df_pop, by = "Geography") 
 ```
 
 # Analysis
@@ -298,8 +298,10 @@ df_data2 %>%
   ggplot(aes(
     x = population_estimate, 
     y = income_SE 
-    )) +
-  geom_point()
+  )) +
+  geom_point() +
+  scale_x_log10() +
+  scale_y_log10()
 
 ```
 
@@ -350,7 +352,7 @@ df_data %>%
 - 2 person family income caps out at roughly \$100,000, similar to Massachusetts.
 - Three of the eight counties have 6-person family income estimates that completely overlap all other confidence intervals.
 - Similar to Massachusetts, household income does not always strictly increase with the number of people.
-- Massachusetts has a wealthier county than Connecticut's wealthiest county. The maximum median income listed for the Massachusetts data was \~\$160,000 for 4-person households in Norfolk, while the maxiumum in Connecticut is \~\$145,000 for 4 person households in Tolland.
+- Massachusetts has a wealthier county than Connecticut's wealthiest county. The maximum median income listed for the Massachusetts data was \~\$160,000 for 4-person households in Norfolk, while the maximum in Connecticut is \~\$145,000 for 4 person households in Tolland.
 
 Ideas:
 

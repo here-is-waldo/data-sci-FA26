@@ -423,10 +423,8 @@ compare population with income.
 ## TODO: Join df_q4 and df_pop by the appropriate column
 
 df_data <-
-  full_join(df_q4, df_pop) 
+  full_join(df_q4, df_pop, by = "Geography") 
 ```
-
-    ## Joining with `by = join_by(Geography)`
 
 # Analysis
 
@@ -509,8 +507,10 @@ df_data2 %>%
   ggplot(aes(
     x = population_estimate, 
     y = income_SE 
-    )) +
-  geom_point()
+  )) +
+  geom_point() +
+  scale_x_log10() +
+  scale_y_log10()
 ```
 
 ![](c09-income-assignment_files/figure-gfm/q7-task-1.png)<!-- -->
@@ -578,7 +578,7 @@ df_data %>%
   increase with the number of people.
 - Massachusetts has a wealthier county than Connecticut’s wealthiest
   county. The maximum median income listed for the Massachusetts data
-  was ~\$160,000 for 4-person households in Norfolk, while the maxiumum
+  was ~\$160,000 for 4-person households in Norfolk, while the maximum
   in Connecticut is ~\$145,000 for 4 person households in Tolland.
 
 Ideas:
